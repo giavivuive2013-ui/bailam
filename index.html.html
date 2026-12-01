@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mảnh Ghép Di Sản • Nhóm Tổ 3</title>
+  <style>
+    :root {
+      --bg-chinh: #FBF3E4;
+      --bg-the: #FFFDF9;
+      --vien-the: #E2CEAE;
+      --do-dam: #6E1616;
+      --do-nut: #A62626;
+      --do-lat: #8E1D1D;
+      --vang-kim: #F7C948;
+      --vang-o: #FCE38A;
+      --vang-lat: #FFD000;
+      --vien-vang: #C48B00;
+      --chu-chinh: #231F20;
+      --chu-phu: #6B625B;
+      --xanh-dung: #2E7D32;
+      --cam-mo: #C76B00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #FFF8EA 0%, var(--bg-chinh) 70%);
+      color: var(--chu-chinh);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5A1010 0%, var(--do-dam) 60%, #861B1B 100%);
+      color: #FDECC8;
+      text-align: center;
+      padding: 20px 24px;
+      border-bottom: 3px solid var(--vang-kim);
+      box-shadow: 0 6px 20px rgba(110, 22, 22, 0.22);
+    }
+
+    header h1 {
+      color: var(--vang-kim);
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    header p { margin-top: 6px; font-size: 0.98rem; opacity: 0.95; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 16px 20px 0; }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tien-do { font-weight: 700; color: #7A4918; font-size: 0.96rem; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-reset {
+      background: #EFE2C8;
+      color: var(--do-dam);
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      border: 1px solid #D8C19A;
+    }
+
+    .card {
+      background: var(--bg-the);
+      border: 2px solid var(--vien-the);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 0 6px 18px rgba(70, 35, 10, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .luoi-o-chu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .hang-cau { display: flex; align-items: center; gap: 6px; min-width: max-content; }
+
+    .btn-cau {
+      width: 82px;
+      padding: 8px 0;
+      background: var(--do-nut);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      margin-right: 10px;
+      box-shadow: 0 3px 0 #6E1616;
+    }
+
+    .btn-cau.dang-chon { background: var(--vang-kim); color: #3A0A0A; box-shadow: 0 3px 0 #B58200; }
+    .btn-cau.da-mo { background: #3B6E4C; color: #FFFFFF; box-shadow: 0 3px 0 #23462E; }
+    .btn-cau.dang-chon.da-mo { background: var(--vang-kim); color: #1F3A26; box-shadow: 0 3px 0 #B58200; }
+
+    .o-trong { width: 42px; height: 42px; flex-shrink: 0; }
+
+    .o-chu {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: #F3DEC0;
+      border: 2px solid #C7A77B;
+      color: #5C2D0C;
+      user-select: none;
+      flex-shrink: 0;
+      transition: transform 0.28s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .o-chu.tu-khoa { background: var(--vang-o); border-color: var(--vien-vang); color: #5C2D0C; }
+    .o-chu.mo-roi { background: var(--do-lat); border-color: var(--do-dam); color: #FFFFFF; transform: scale(1.04); }
+
+    .o-chu.tu-khoa.mo-roi {
+      background: var(--vang-lat);
+      border-color: #A87600;
+      color: #5C0A0A;
+      box-shadow: 0 0 12px rgba(255, 208, 0, 0.55);
+      transform: scale(1.06);
+    }
+
+    .cau-hoi-tieu-de { font-size: 1.15rem; font-weight: 700; color: var(--do-dam); line-height: 1.45; }
+    .goi-y { margin-top: 6px; font-size: 0.96rem; font-style: italic; color: var(--chu-phu); line-height: 1.4; }
+    .goi-y.dung { font-style: normal; font-weight: 700; color: var(--xanh-dung); }
+
+    .khu-nhap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .khu-nhap label { font-weight: 800; color: var(--do-dam); font-size: 1.05rem; }
+
+    .khu-nhap input {
+      padding: 10px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid #CBB28E;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--chu-chinh);
+      width: min(280px, 100%);
+      outline: none;
+    }
+
+    .khu-nhap input:focus { border-color: var(--do-nut); box-shadow: 0 0 0 3px rgba(166, 38, 38, 0.14); }
+    .btn-kiem-tra { background: var(--xanh-dung); color: #FFFFFF; padding: 10px 18px; font-size: 1rem; }
+    .btn-mo-dap-an { background: var(--cam-mo); color: #FFFFFF; padding: 10px 18px; font-size: 1rem; }
+    .khu-chot { text-align: center; }
+
+    .btn-chot {
+      background: linear-gradient(135deg, #6E1616 0%, #9E2020 100%);
+      color: var(--vang-kim);
+      padding: 13px 26px;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      border: 2px solid var(--vang-kim);
+      box-shadow: 0 6px 18px rgba(110, 22, 22, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 10, 10, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 99;
+    }
+
+    .modal-backdrop.hien { display: flex; }
+
+    .modal-box {
+      background: var(--bg-the);
+      border: 3px solid var(--vang-kim);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box h2 { color: var(--do-dam); font-size: 1.4rem; margin-bottom: 10px; }
+
+    .tu-khoa-noi-bat {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #8A1515;
+      background: var(--vang-lat);
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 10px;
+      margin: 10px 0 14px;
+      letter-spacing: 3px;
+      border: 2px solid #B58200;
+    }
+
+    .modal-box p { color: var(--chu-chinh); line-height: 1.5; margin-bottom: 18px; }
+    .btn-dong-modal { background: var(--do-dam); color: var(--vang-kim); padding: 9px 24px; font-size: 0.98rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MẢNH GHÉP DI SẢN</h1>
+    <p>Khám phá lễ hội quê hương Đồ Sơn • Nhóm Tổ 3</p>
+  </header>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="tien-do" id="lblTienDo">Đã mở: 0 / 5 từ khóa • Cột vàng ghép thành từ khóa chính</div>
+      <button class="btn btn-reset" onclick="choiLai()">↻ Chơi lại</button>
+    </div>
+
+    <section class="card"><div class="luoi-o-chu" id="luoiOChu"></div></section>
+
+    <section class="card">
+      <div class="cau-hoi-tieu-de" id="lblCauHoi">Chọn một nút [Câu 1] – [Câu 5] ở trên để bắt đầu trò chơi.</div>
+      <div class="goi-y" id="lblGoiY">Gợi ý sẽ hiển thị tại đây khi bạn chọn câu hỏi.</div>
+    </section>
+
+    <div class="khu-nhap">
+      <label for="txtDapAn">Đáp án:</label>
+      <input type="text" id="txtDapAn" placeholder="Nhập đáp án rồi bấm Kiểm tra..." autocomplete="off" />
+      <button class="btn btn-kiem-tra" onclick="kiemTraDapAn()">Kiểm tra</button>
+      <button class="btn btn-mo-dap-an" onclick="moDapAnHienTai()">Mở đáp án câu này</button>
+    </div>
+
+    <div class="khu-chot">
+      <button class="btn btn-chot" onclick="chotTuKhoa()">★ GIẢI MÃ TỪ KHÓA CHÍNH &amp; VÀO BÀI THUYẾT TRÌNH ★</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBox" onclick="if (event.target === this) dongModal()">
+    <div class="modal-box">
+      <h2 id="modalTitle">Thông báo</h2>
+      <div id="modalHighlight" style="display:none;"></div>
+      <p id="modalText"></p>
+      <button class="btn btn-dong-modal" onclick="dongModal()">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    const TU_KHOA_CHINH = "ĐỒ SƠN";
+    const CAU_HOI_DATA = [
+      {
+        so: 1,
+        cauHoi: "Nơi thờ thành hoàng làng, điểm khởi đầu trang nghiêm của nhiều lễ hội truyền thống?",
+        goiY: "Gắn liền với di tích cổ ở Đồ Sơn, nơi rước lễ trước khi khai hội (8 chữ cái)",
+        dapAn: "ĐÌNH LÀNG",
+        chuHienThi: ["Đ", "Ì", "N", "H", "L", "À", "N", "G"],
+        viTriTuKhoa: 0
+      },
+      {
+        so: 2,
+        cauHoi: "Loại cây xanh mát quen thuộc gắn với cổng làng, đình chùa cổ kính?",
+        goiY: "Thường đi cùng 'cây đa, bến nước, sân đình' (4 chữ cái)",
+        dapAn: "BỒ ĐỀ",
+        chuHienThi: ["B", "Ồ", "Đ", "Ề"],
+        viTriTuKhoa: 1
+      },
+      {
+        so: 3,
+        cauHoi: "Cảnh đẹp núi non sông nước hòa quyện tạo nên danh thắng Đồ Sơn?",
+        goiY: "Gồm 2 tiếng, bắt đầu bằng chữ S (7 chữ cái)",
+        dapAn: "SƠN THỦY",
+        chuHienThi: ["S", "Ơ", "N", "T", "H", "Ủ", "Y"],
+        viTriTuKhoa: 0
+      },
+      {
+        so: 4,
+        cauHoi: "Lời cầu nguyện trang thành dâng lên thần linh, tổ tiên trong lễ hội?",
+        goiY: "Gồm 2 tiếng, bắt đầu bằng chữ L (7 chữ cái)",
+        dapAn: "LỜI KHẤN",
+        chuHienThi: ["L", "Ơ", "I", "K", "H", "Ấ", "N"],
+        viTriTuKhoa: 1
+      },
+      {
+        so: 5,
+        cauHoi: "Nghi lễ truyền thống mang ý nghĩa cầu mưa thuận gió hòa, mùa màng tươi tốt?",
+        goiY: "Gồm 2 tiếng, bắt đầu bằng chữ R (8 chữ cái)",
+        dapAn: "RƯỚC NƯỚC",
+        chuHienThi: ["R", "Ư", "Ớ", "C", "N", "Ư", "Ớ", "C"],
+        viTriTuKhoa: 4
+      }
+    ];
+
+    let cauHienTai = null;
+    const daMo = Array(CAU_HOI_DATA.length).fill(false);
+
+    const chuanHoa = (s) => (s || "").toUpperCase().replace(/\s+/g, "");
+    const boDau = (s) => chuanHoa(s).replace(/Đ/g, "D").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const khopDapAn = (nhap, dung) => {
+      const n = chuanHoa(nhap), d = chuanHoa(dung);
+      return Boolean(n) && (n === d || boDau(n) === boDau(d));
+    };
+
+    function phatAm(loai) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const notes = loai === "dung"
+          ? [{ f: 880, t: 0, d: 0.11 }, { f: 1174.66, t: 0.12, d: 0.16 }]
+          : loai === "sai"
+          ? [{ f: 240, t: 0, d: 0.22 }]
+          : [{ f: 587.33, t: 0, d: 0.1 }, { f: 783.99, t: 0.11, d: 0.1 }, { f: 987.77, t: 0.22, d: 0.1 }, { f: 1174.66, t: 0.33, d: 0.24 }];
+
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = loai === "sai" ? "sawtooth" : "triangle";
+          osc.frequency.value = n.f;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + n.t);
+          osc.stop(ctx.currentTime + n.t + n.d);
+        });
+      } catch (_) {}
+    }
+
+    function moModal(tieuDe, noiDung, tuKhoaLon = "") {
+      document.getElementById("modalTitle").textContent = tieuDe;
+      document.getElementById("modalText").textContent = noiDung;
+      const box = document.getElementById("modalHighlight");
+      box.style.display = tuKhoaLon ? "block" : "none";
+      box.innerHTML = tuKhoaLon ? `<div class="tu-khoa-noi-bat">${tuKhoaLon}</div>` : "";
+      document.getElementById("modalBox").classList.add("hien");
+    }
+
+    function dongModal() {
+      document.getElementById("modalBox").classList.remove("hien");
+      if (cauHienTai !== null) document.getElementById("txtDapAn").focus();
+    }
+
+    function dungLuoi() {
+      const container = document.getElementById("luoiOChu");
+      container.innerHTML = "";
+      const cotChuan = Math.max(...CAU_HOI_DATA.map((x) => x.viTriTuKhoa));
+
+      CAU_HOI_DATA.forEach((item, idx) => {
+        const hang = document.createElement("div");
+        hang.className = "hang-cau";
+
+        const btn = document.createElement("button");
+        btn.className = "btn btn-cau";
+        btn.id = `btnCau_${idx}`;
+        btn.textContent = `Câu ${item.so}`;
+        btn.onclick = () => chonCauHoi(idx);
+        hang.appendChild(btn);
+
+        for (let s = 0; s < cotChuan - item.viTriTuKhoa; s++) {
+          const spacer = document.createElement("div");
+          spacer.className = "o-trong";
+          hang.appendChild(spacer);
+        }
+
+        item.chuHienThi.forEach((kyTu, pos) => {
+          const o = document.createElement("div");
+          o.className = `o-chu${pos === item.viTriTuKhoa ? " tu-khoa" : ""}`;
+          o.id = `oChu_${idx}_${pos}`;
+          o.textContent = "•";
+          hang.appendChild(o);
+        });
+
+        container.appendChild(hang);
+      });
+    }
+
+    function capNhatTrangThaiNut() {
+      const soMo = daMo.filter(Boolean).length;
+      document.getElementById("lblTienDo").textContent =
+        `Đã mở: ${soMo} / ${CAU_HOI_DATA.length} từ khóa • Cột vàng ghép thành từ khóa chính`;
+      CAU_HOI_DATA.forEach((_, idx) => {
+        const btn = document.getElementById(`btnCau_${idx}`);
+        btn.classList.toggle("dang-chon", idx === cauHienTai);
+        btn.classList.toggle("da-mo", daMo[idx]);
+      });
+    }
+
+    function chonCauHoi(index) {
+      cauHienTai = index;
+      const data = CAU_HOI_DATA[index];
+      document.getElementById("lblCauHoi").textContent = `Câu ${data.so}: ${data.cauHoi}`;
+      const goiYEl = document.getElementById("lblGoiY");
+      goiYEl.className = daMo[index] ? "goi-y dung" : "goi-y";
+      goiYEl.textContent = daMo[index] ? `Đáp án: ${data.dapAn}` : `Gợi ý: ${data.goiY}`;
+      const input = document.getElementById("txtDapAn");
+      input.value = "";
+      input.focus();
+      capNhatTrangThaiNut();
+    }
+
+    function latHangO(index) {
+      daMo[index] = true;
+      CAU_HOI_DATA[index].chuHienThi.forEach((kyTu, pos) => {
+        const o = document.getElementById(`oChu_${index}_${pos}`);
+        o.textContent = kyTu;
+        o.classList.add("mo-roi");
+      });
+      capNhatTrangThaiNut();
+    }
+
+    function kiemTraDapAn() {
+      if (cauHienTai === null) return moModal("Thông báo", "Hãy bấm chọn Câu 1 – Câu 5 trước nhé.");
+      const nhap = document.getElementById("txtDapAn").value.trim();
+      if (!nhap) return;
+      const dung = CAU_HOI_DATA[cauHienTai].dapAn;
+      if (khopDapAn(nhap, dung)) {
+        phatAm("dung");
+        latHangO(cauHienTai);
+        document.getElementById("txtDapAn").value = "";
+        const goiYEl = document.getElementById("lblGoiY");
+        goiYEl.className = "goi-y dung";
+        goiYEl.textContent = `Đáp án: ${dung}`;
+        moModal("Chính xác!", `Đáp án chính xác là: ${dung}`);
+      } else {
+        phatAm("sai");
+        moModal("Chưa đúng", "Thử suy nghĩ thêm hoặc mời bạn khác trả lời nhé!");
+      }
+    }
+
+    function moDapAnHienTai() {
+      if (cauHienTai === null) return moModal("Thông báo", "Hãy bấm chọn Câu 1 – Câu 5 trước nhé.");
+      const dung = CAU_HOI_DATA[cauHienTai].dapAn;
+      phatAm("dung");
+      latHangO(cauHienTai);
+      const goiYEl = document.getElementById("lblGoiY");
+      goiYEl.className = "goi-y dung";
+      goiYEl.textContent = `Đáp án: ${dung}`;
+    }
+
+    function chotTuKhoa() {
+      CAU_HOI_DATA.forEach((_, i) => { if (!daMo[i]) latHangO(i); });
+      phatAm("thang");
+      moModal("GIẢI MÃ THÀNH CÔNG", "Mời cả lớp cùng theo dõi phần thuyết trình của Nhóm Tổ 3!", TU_KHOA_CHINH);
+    }
+
+    function choiLai() {
+      cauHienTai = null;
+      daMo.fill(false);
+      dungLuoi();
+      document.getElementById("txtDapAn").value = "";
+      document.getElementById("lblCauHoi").textContent = "Chọn một nút [Câu 1] – [Câu 5] ở trên để bắt đầu trò chơi.";
+      const goiYEl = document.getElementById("lblGoiY");
+      goiYEl.className = "goi-y";
+      goiYEl.textContent = "Gợi ý sẽ hiển thị tại đây khi bạn chọn câu hỏi.";
+      capNhatTrangThaiNut();
+    }
+
+    document.getElementById("txtDapAn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") kiemTraDapAn();
+    });
+
+    dungLuoi();
+    capNhatTrangThaiNut();
+  </script>
+</body>
+</html>
